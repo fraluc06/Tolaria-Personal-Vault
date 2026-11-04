@@ -1,5 +1,7 @@
 ---
 type: Note
+related_to: "[[frontend]]"
+url: https://www.syntaxpath.com
 _organized: true
 ---
 

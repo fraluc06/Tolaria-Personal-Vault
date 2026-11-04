@@ -1,9 +1,11 @@
 ---
 type: Runbook
 status: Active
+related_to: "[[cli-tooling]]"
 url: https://atuin.sh
 trigger: "Recreate an atuin sync account keeping the same username but with a new email"
-verified_against: "atuin 18.24.x · macOS (zsh)"
+verified_against: "atuin 18.24.5 · macOS 27.2 (zsh) · 2026-11"
+_organized: true
 ---
 
 # Recreating an Atuin sync account (same username, different email)

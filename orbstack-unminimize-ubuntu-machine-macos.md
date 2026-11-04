@@ -1,8 +1,11 @@
 ---
 type: Runbook
+status: Active
+related_to: "[[cli-tooling]]"
 url: https://orbstack.dev
 _organized: true
 trigger: "Macchina Ubuntu di OrbStack senza man page e documentazione (immagine minimized)"
+verified_against: "OrbStack 2.2.5 · macOS 27.2 · 2026-11"
 ---
 # OrbStack unminimize Ubuntu machine (macOS)
 

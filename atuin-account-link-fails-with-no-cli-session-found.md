@@ -1,7 +1,10 @@
 ---
 type: Note
 status: Active
-related_to: "[[recreating-an-atuin-sync-account-same-username-different-email]]"
+related_to:
+  - "[[recreating-an-atuin-sync-account-same-username-different-email]]"
+  - "[[cli-tooling]]"
+_organized: true
 ---
 
 # atuin account link fails with "No CLI session found"

@@ -1,8 +1,11 @@
 ---
 type: Runbook
-_organized: true
+status: Active
+related_to: "[[cli-tooling]]"
 url: https://docs.brew.sh/Formula-Cookbook
+_organized: true
 trigger: "Before opening a PR to homebrew-core or homebrew-cask"
+verified_against: "Homebrew 7.0.12 · macOS 27.2 · 2026-11"
 ---
 # Testing Homebrew formula/cask changes locally (CI replica)
 

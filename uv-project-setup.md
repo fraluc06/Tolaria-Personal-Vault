@@ -1,8 +1,10 @@
 ---
 type: Note
+related_to: "[[cli-tooling]]"
+url: https://docs.astral.sh/uv/
 _organized: true
 ---
-# Guida: progetti con uv
+# Progetti Python con uv
 
 Creare e gestire un progetto Python specificando la versione dell'interprete (ad esempio 3.12), aggiungere pacchetti e usare un virtual environment con nome personalizzato tramite `uv`.
 

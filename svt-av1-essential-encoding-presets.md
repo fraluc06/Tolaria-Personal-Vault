@@ -1,5 +1,7 @@
 ---
 type: Note
+related_to: "[[video-encoding]]"
+url: https://github.com/nekotrix/SVT-AV1-Essential
 _organized: true
 ---
 # SVT-AV1 Essential \(nekotrix\) — Operational Note
