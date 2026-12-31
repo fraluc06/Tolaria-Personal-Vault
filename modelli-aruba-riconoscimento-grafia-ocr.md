@@ -10,17 +10,17 @@ Confronto aggiornato al **31 dicembre 2026** tra i modelli vision elencati da Ar
 
 ## Conclusione rapida
 
-- **Migliore per grafia reale: Gemma-4-31B-IT-NVFP4**.
-- **Migliore per OCR documentale/stampato e seconda lettura: Qwen3.5-122B-A10B-FP8**.
-- **Migliore alternativa futura da provare: DeepSeek-V4.1-Flash-1214**, molto forte sullo stampato e buona sulla grafia, ma con evidenze reali inferiori a Gemma.
+- **Prima fascia per grafia: Gemma-4-31B-IT-NVFP4 e Qwen3.5-122B-A10B-FP8**. Gemma ha la migliore evidenza su appunti moderni reali tra i modelli provati in quel test; Qwen3.5-122B è risultato molto migliore di Gemma su documenti storici manoscritti.
+- **Migliore per OCR documentale/stampato: Qwen3.5-122B-A10B-FP8**.
+- **Migliore alternativa futura da provare: DeepSeek-V4.1-Flash-1214**, molto forte sullo stampato e buona sulla grafia, ma dietro Gemma nel test su appunti moderni e dietro Qwen3.5-122B in quello storico.
 - **LightOnOCR-3-0.8B** è interessante per stampato, layout, tabelle e moduli, ma non come unico lettore per corsivo reale.
 
 Per ordini scritti a mano con codici colore/profilo e matching fuzzy sul database, la configurazione consigliata è:
 
-1. **Gemma-4-31B** come lettore principale.
+1. **Gemma-4-31B e Qwen3.5-122B** da confrontare sulle foto reali degli ordini; finché non c’è quel test, Gemma è il candidato principale per grafia moderna e Qwen la seconda lettura forte.
 2. Trascrizione letterale, campi estratti, alternative per cifre ambigue e indicazione di incertezza.
 3. Matching sul database per scegliere codice colore/profilo.
-4. **Qwen3.5-122B** come seconda lettura quando Gemma è incerta, i candidati del database sono vicini o le cifre sono molto piccole.
+4. Seconda lettura con l’altro modello quando il primo è incerto, i candidati del database sono vicini o le cifre sono molto piccole.
 5. Conferma umana con ritaglio della riga se anche la seconda lettura non risolve l’ambiguità.
 
 Il modello non dovrebbe “indovinare” da solo il codice corretto: deve leggere e segnalare alternative; la scelta finale spetta al matching sul database.
@@ -29,8 +29,8 @@ Il modello non dovrebbe “indovinare” da solo il codice corretto: deve legger
 
 | Posizione | Modello | Stato su Aruba al 31/12/2026 | Valutazione |
 |---:|---|---|---|
-| 1 | **Gemma-4-31B-IT-NVFP4** | Disponibile | Migliore evidenza su grafia reale; ottimo anche sullo stampato. Attenzione alle cifre molto piccole. |
-| 2 | **Qwen3.5-122B-A10B-FP8** | Disponibile | Probabilmente migliore per OCR documentale/stampato; principale sfidante sulla grafia, ma senza benchmark diretto comparabile su calligrafia reale. |
+| 1 | **Gemma-4-31B-IT-NVFP4** | Disponibile | Migliore evidenza su appunti moderni reali tra i modelli provati; ottimo anche sullo stampato. Attenzione alle cifre molto piccole. |
+| 1 | **Qwen3.5-122B-A10B-FP8** | Disponibile | Migliore su documenti storici manoscritti nel confronto Genea e probabilmente migliore per OCR documentale/stampato; non era presente nel test Tagged Sync su appunti moderni. |
 | 3 | **DeepSeek-V4.1-Flash-1214** | Presto disponibile | Stampato eccellente, grafia buona ma dietro Gemma nel test reale; possibile ricostruzione/invenzione su numeri piccoli. |
 | 4 | **Qwen3.8-27B** | Presto disponibile | Buona grafia e ottimo stampato, ma risultati reali inferiori a Gemma. |
 | 5 | **GLM-5.3-Flash** | Presto disponibile | Interessante per moduli/campi, evidenze sulla calligrafia libera meno comparabili. |
@@ -67,6 +67,22 @@ Limiti del test:
 - Gemma, Qwen3.8 e Qwen3.5-9B sono stati provati localmente in formato 4-bit e con thinking disattivato; non è esattamente la configurazione dell’endpoint Aruba.
 - DeepSeek è stato provato tramite DeepInfra a precisione ridotta.
 - Le pagine sono in inglese/tedesco, non ordini italiani con codici e abbreviazioni.
+- **Qwen3.5-122B non era tra i modelli provati**, quindi questo test non dimostra che Gemma sia migliore di Qwen3.5-122B.
+
+#### Documenti storici manoscritti: Qwen davanti a Gemma
+
+La classifica Genea/OpenTranscribe usa decine di documenti storici reali in inglese e tedesco Kurrent, dal XVII al XIX secolo, trascritti più volte e valutati sul risultato mediano.
+
+| Modello | Parole corrette | CER |
+|---|---:|---:|
+| **Qwen3.5-122B-A10B** | **95,06%** | **0,98%** |
+| GLM-5.3-Flash | 93,96% | 1,52% |
+| Qwen3.8-27B | 93,96% | 1,69% |
+| DeepSeek-V4.1-Flash | 94,75% | 1,84% |
+| Gemma-4-31B-IT | 92,55% | 3,81% |
+| Nemotron-3.5-Super-VL | 90,98% | 4,52% |
+
+Quindi sì: **in questo studio Qwen è nettamente meglio di Gemma per la grafia**. La differenza rispetto a Tagged Sync è il tipo di materiale: documenti storici/Kurrent contro appunti moderni. Per ordini contemporanei nessuno dei due test è decisivo da solo, soprattutto perché Qwen3.5-122B manca dal test moderno.
 
 ### OCR stampato/documentale
 
@@ -136,3 +152,4 @@ Non basta misurare l’OCR generico: conta il risultato finale dopo il matching 
 7. [AI Multiple — TableBench Handwritten](https://aimultiple.com/handwriting-recognition) — test su 50 tabelle copiate a mano; metrica exact-match molto severa.
 8. [17th Street Labs — OCR, Translation & Security Evals](https://17thstreetlabs.com/blog/holy-model-release-week/) — fonte secondaria per GLM-5.3-Flash su campi manoscritti.
 9. [BioRaptor — Nemotron 3.5 Super VL on Batch Records](https://www.bioraptor.ai/news-insights/early-access-nvidia-nemotron-3-5-super-vl) — fonte secondaria per Nemotron-3.5-Super-VL su documenti con valori manoscritti e campi strutturati.
+10. [Genea — AI Handwriting Transcription Rankings](https://www.genea.ca/rankings/) — confronto su documenti storici manoscritti inglesi e tedeschi Kurrent; Qwen3.5-122B 0,98% CER contro Gemma-4-31B 3,81%.
